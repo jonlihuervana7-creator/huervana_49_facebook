@@ -1,5 +1,6 @@
 import 'package:facebook/model/story_model.dart';
 import 'package:facebook/widgets/createpost.dart';
+import 'package:facebook/widgets/newsfeed_post.dart';
 import 'package:facebook/widgets/storieslist.dart';
 import 'package:flutter/material.dart';
 
@@ -71,14 +72,22 @@ class _NewsfeedState extends State<Newsfeed> {
           DrawerButton(),
         ],
       ),
-      body: Column(
-        children: [
-          const Createpost(),
-          StoriesList(
+      body: SingleChildScrollView(
+        child:Column(
+          children: [
+            Createpost(),
+           StoriesList(
             stories: stories,
             onStoryTap: (story) {},
-            )
+            ),
+            NewsFeedPost(),
+            NewsFeedPost(
+              name: "Alice Johnson",
+              caption: "Enjoying the sunny weather at the beach!",
+              imageurl: "assets/myday/myday2.jpg",
+            ),
           ],
+        )   
       )
     );
   }
